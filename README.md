@@ -7,7 +7,7 @@ six Infinity Stones, mission files, heroes flying past, and a post-credits scene
 
 **[Live site](https://myportfolio-swrt.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/tamo2005/) · [GitHub](https://github.com/tamo2005)
 
-![Preview](frontend/public/og-image.png)
+![Preview](frontend/public/og-image.jpg)
 
 </div>
 
@@ -80,7 +80,7 @@ frontend/
 ├── public/
 │   ├── 404.html            "I am Groot." page
 │   ├── favicon.svg
-│   ├── og-image.png        Link preview image (1200×630)
+│   ├── og-image.jpg        Link preview image (1200×630)
 │   ├── cursors/            Mjölnir cursor, normal and striking (SVG source + 1x/2x PNG)
 │   ├── img/                Photo, cut-out photo and certificate images (WebP)
 │   └── assets/             Résumé and certificate PDFs
