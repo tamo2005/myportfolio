@@ -1,0 +1,431 @@
+/*
+ * styles/effects.css
+ *
+ * Animation and texture: film grain, the wordmark shine, the ticker,
+ * the Infinity Stones, the snap, the Lab's HUD look and the easter eggs.
+ * Everything that moves on its own stops for people who ask for reduced motion.
+ */
+
+/* ── Film grain over the whole page ── */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* ── Wordmark shine: one sweep of light, like the studio logo ── */
+.wordmark--shine::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  transform: skewX(-18deg) translateX(0);
+  animation: shine 1.4s var(--ease-snap) 0.5s both;
+}
+/* A different keyframe name on hover, so the sweep restarts. */
+.wordmark--shine:hover::after { animation: shine-again 1.1s var(--ease-snap) both; }
+@keyframes shine {
+  from { transform: skewX(-18deg) translateX(0); }
+  to { transform: skewX(-18deg) translateX(480%); }
+}
+@keyframes shine-again {
+  from { transform: skewX(-18deg) translateX(0); }
+  to { transform: skewX(-18deg) translateX(480%); }
+}
+
+/* ── Hero: halftone dots revealed around the cursor ── */
+.hero-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgb(236 29 36 / 0.6) 1.3px, transparent 1.8px);
+  background-size: 14px 14px;
+  mask-image: radial-gradient(340px circle at var(--mx, 50%) var(--my, 30%), #000, transparent 72%);
+  transition: mask-position 0.2s;
+}
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 45% at 50% 105%, rgb(236 29 36 / 0.32), transparent 70%),
+    radial-gradient(40% 30% at 50% 45%, rgb(236 29 36 / 0.1), transparent 70%);
+}
+
+/* Recording dot for "Now casting" */
+.rec-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--color-red);
+  animation: rec 1.4s steps(1, end) infinite;
+}
+@keyframes rec { 50% { opacity: 0.2; } }
+
+/* ── Ticker bands ── */
+.band {
+  display: flex;
+  overflow: hidden;
+  border-block: 3px solid var(--color-ink);
+  user-select: none;
+}
+.band-track {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 100%;
+  align-items: center;
+  animation: marquee var(--speed, 40s) linear infinite;
+}
+.band-track--reverse { animation-direction: reverse; }
+.band:hover .band-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+
+/* ── Infinity Stones ── */
+.stones-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: rgb(255 255 255 / 0.14);
+  border: 1px solid rgb(255 255 255 / 0.14);
+}
+@media (min-width: 640px) { .stones-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .stones-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.stone-cell {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-ink);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+.stone-cell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(420px circle at 15% 0%, color-mix(in srgb, var(--stone) 24%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.stone-cell:hover::before,
+.stone-cell:focus-within::before { opacity: 1; }
+
+.stone-label { color: color-mix(in srgb, var(--stone) 70%, white); }
+
+.gem {
+  display: inline-block;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--stone) 85%, transparent));
+  animation: gem-glow 3.2s ease-in-out infinite;
+}
+@keyframes gem-glow {
+  50% { filter: drop-shadow(0 0 20px var(--stone)); }
+}
+
+.gem-socket {
+  display: block;
+  width: 64px;
+  height: 64px;
+  clip-path: polygon(50% 3%, 88% 27%, 88% 73%, 50% 97%, 12% 73%, 12% 27%);
+  background: rgb(255 255 255 / 0.12);
+}
+.gem-socket--sm { width: 30px; height: 30px; }
+
+.chip {
+  display: inline-block;
+  border: 1.5px solid color-mix(in srgb, var(--stone) 55%, transparent);
+  padding: 0.3em 0.7em;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* The snap: a chip turns to dust from left to right. */
+@property --sweep {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+.is-dusting {
+  mask-image: linear-gradient(90deg, transparent calc(var(--sweep) - 25%), #000 var(--sweep));
+  animation: dust-out 1.3s ease-in var(--delay, 0s) forwards;
+}
+@keyframes dust-out {
+  0% { --sweep: 0%; }
+  100% { --sweep: 125%; transform: translate(14px, -8px); opacity: 0; }
+}
+.is-restored { animation: dust-in 0.9s var(--ease-snap) both; }
+@keyframes dust-in {
+  from { opacity: 0; filter: blur(6px); transform: scale(0.92); }
+}
+
+.snap-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  pointer-events: none;
+  background: var(--color-paper);
+  animation: flash 0.7s ease-out forwards;
+}
+@keyframes flash { from { opacity: 0.85; } to { opacity: 0; } }
+
+/* ── The Lab: arc-reactor HUD ── */
+.hud {
+  position: relative;
+  border: 1px solid rgb(90 216 255 / 0.35);
+  background:
+    linear-gradient(rgb(90 216 255 / 0.05) 1px, transparent 1px) 0 0 / 100% 22px,
+    rgb(90 216 255 / 0.03);
+}
+.hud::before,
+.hud::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-arc);
+  pointer-events: none;
+}
+.hud::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+.hud::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+
+.scanline {
+  position: absolute;
+  inset-inline: 0;
+  height: 40%;
+  top: -40%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgb(90 216 255 / 0.12), transparent);
+  animation: scan 2.2s ease-in-out 1 forwards;
+}
+@keyframes scan { to { top: 100%; } }
+
+.cursor-blink { animation: rec 1s steps(1, end) infinite; }
+
+/* ── Easter egg: Hulk smash ── */
+.hulk-smash body { animation: smash 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+.hulk-smash::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  pointer-events: none;
+  background: var(--color-hulk);
+  mix-blend-mode: multiply;
+  animation: flash 0.9s ease-out forwards;
+}
+@keyframes smash {
+  10%, 90% { transform: translate3d(-2px, 1px, 0); }
+  20%, 80% { transform: translate3d(5px, -2px, 0); }
+  30%, 50%, 70% { transform: translate3d(-9px, 3px, 0) rotate(-0.4deg); }
+  40%, 60% { transform: translate3d(9px, -3px, 0) rotate(0.4deg); }
+}
+
+/* ── Reduced motion: keep everything still ── */
+@media (prefers-reduced-motion: reduce) {
+  .band-track,
+  .gem,
+  .rec-dot,
+  .cursor-blink,
+  .scanline,
+  .wordmark--shine::after,
+  .hulk-smash body { animation: none !important; }
+  .band { overflow-x: auto; }
+}
+
+/* ── Opening titles ── */
+/* The reel playing inside the letters of the title card. */
+.wordmark-reel {
+  background-size: cover;
+  background-position: center 32%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: -webkit-text-fill-color 0.35s ease-out;
+}
+.wordmark-reel.is-lit { -webkit-text-fill-color: var(--color-paper); }
+
+/* Film-frame edges and a red cast over the photo frames. */
+.intro-film {
+  background: radial-gradient(transparent 50%, rgb(0 0 0 / 0.6));
+  box-shadow: inset 0 0 0 100vmax rgb(236 29 36 / 0.16);
+}
+.intro-film::before,
+.intro-film::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, rgb(255 255 255 / 0.8) 18px 30px, transparent 30px 48px) center / 100% 36% no-repeat,
+    #000;
+}
+.intro-film::before { top: 0; }
+.intro-film::after { bottom: 0; }
+
+.intro-vignette { background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.7) 100%); }
+
+.intro-flash { animation: intro-flash 0.5s ease-out both; }
+@keyframes intro-flash {
+  from { opacity: 0.85; }
+  to { opacity: 0; }
+}
+
+.intro-flare {
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.95) 50%, transparent);
+  box-shadow: 0 0 28px 8px rgb(255 120 120 / 0.45);
+  animation: intro-flare 1.1s ease-out both;
+}
+@keyframes intro-flare {
+  from { transform: scaleX(0); opacity: 1; }
+  60% { opacity: 0.8; }
+  to { transform: scaleX(1); opacity: 0; }
+}
+
+/* ── Hammer strike on click (see ClickLightning.jsx) ── */
+.zap {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  animation: zap 0.45s ease-out forwards;
+}
+.zap svg { width: 100%; height: 100%; transform: rotate(var(--turn, 0deg)); }
+.zap::before {
+  content: "";
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  border: 2px solid #9fe8ff;
+  animation: zap-ring 0.45s ease-out forwards;
+}
+@keyframes zap {
+  from { transform: scale(0.3); opacity: 1; }
+  55% { opacity: 1; }
+  to { transform: scale(1.05); opacity: 0; }
+}
+@keyframes zap-ring {
+  from { transform: scale(0.2); opacity: 1; }
+  to { transform: scale(2.4); opacity: 0; }
+}
+
+/* ── Hero cameos (see components/heroes) ── */
+.cameo-trail {
+  position: absolute;
+  right: 78%;
+  top: 40%;
+  width: 46vw;
+  height: 14%;
+  border-radius: 999px;
+  filter: blur(3px);
+}
+.cameo-trail--iron { background: linear-gradient(90deg, transparent, rgb(255 190 120 / 0.22) 55%, rgb(255 255 255 / 0.75)); }
+.cameo-trail--thor { top: 30%; height: 30%; background: linear-gradient(90deg, transparent, rgb(159 232 255 / 0.18) 60%, rgb(214 243 255 / 0.5)); }
+
+.hero-flame { transform-origin: 50px 50px; animation: flame 0.12s steps(2) infinite alternate; }
+@keyframes flame { to { transform: scaleX(1.18); opacity: 0.85; } }
+.hero-bolts { animation: bolts 0.18s steps(2) infinite; }
+@keyframes bolts { 50% { opacity: 0.25; } }
+.hero-cape { transform-box: fill-box; transform-origin: right center; animation: cape 0.5s ease-in-out infinite alternate; }
+@keyframes cape { to { transform: skewY(-3deg) scaleX(1.04); } }
+
+/* Comic sound effects that pop up anywhere on screen */
+.sfx-pop {
+  position: absolute;
+  font-family: var(--font-sfx);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  -webkit-text-stroke: 3px var(--color-ink);
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0 var(--color-ink);
+}
+.sfx-pop--xl { font-size: clamp(5rem, 16vw, 13rem); -webkit-text-stroke-width: 6px; text-shadow: 10px 10px 0 var(--color-ink); }
+
+/* The sling-ring portal: two rings of sparks spinning opposite ways */
+.portal { position: absolute; filter: drop-shadow(0 0 14px #ff8a00) drop-shadow(0 0 3px #ffd27a); }
+.portal-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #fff0c2 0 1.5deg, #ff9d1c 1.5deg 4deg, transparent 4deg 9deg);
+  -webkit-mask: radial-gradient(circle, transparent 61%, #000 63%, #000 71%, transparent 75%);
+  mask: radial-gradient(circle, transparent 61%, #000 63%, #000 71%, transparent 75%);
+  animation: portal-spin 0.9s linear infinite;
+}
+.portal-ring--inner {
+  inset: 6%;
+  background: repeating-conic-gradient(from 10deg, #ffd27a 0 1deg, transparent 1deg 7deg);
+  animation-direction: reverse;
+  animation-duration: 0.7s;
+}
+@keyframes portal-spin { to { transform: rotate(360deg); } }
+
+/* The wall-crawler hanging over the projects (see SpiderCameo.jsx) */
+.spidey-sway { transform-origin: top center; animation: sway 3.2s ease-in-out infinite alternate; }
+@keyframes sway {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+
+/* ── The snap, upgraded ── */
+/* Each stone in the tray lights up in turn before the snap. */
+.is-charging .tray-gem { animation: charge 0.5s ease-in-out var(--i) 2 alternate; }
+@keyframes charge {
+  to { transform: scale(1.45) translateY(-4px); filter: brightness(1.6) drop-shadow(0 0 10px var(--stone)); }
+}
+/* The colour drains from the screen while the dust falls. */
+.snap-gray {
+  position: fixed;
+  inset: 0;
+  z-index: 84;
+  pointer-events: none;
+  -webkit-backdrop-filter: grayscale(1) contrast(1.1);
+  backdrop-filter: grayscale(1) contrast(1.1);
+  animation: snap-gray 3.4s ease-in-out forwards;
+}
+@keyframes snap-gray {
+  0%, 100% { opacity: 0; }
+  12%, 80% { opacity: 1; }
+}
+.snap-flash--iron { background: radial-gradient(circle at 50% 50%, #fff6d0, #f2b705 45%, #c8102e); }
+.snap-shake body { animation: smash 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+
+/* ── Back to top: the shield ── */
+.shield-throw { animation: shield-throw 0.9s cubic-bezier(0.3, 0, 0.3, 1) both; }
+@keyframes shield-throw {
+  0% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(-62vh) rotate(720deg) scale(1.3); }
+  100% { transform: translateY(0) rotate(1440deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-flame, .hero-bolts, .hero-cape, .spidey-sway, .portal-ring,
+  .is-charging .tray-gem, .shield-throw, .snap-shake body { animation: none !important; }
+  .snap-gray { display: none; }
+}
+
+/* ── J.A.R.V.I.S. reactor rings (see Jarvis.jsx) ── */
+.reactor-ring { transform-origin: 100px 100px; animation: portal-spin 24s linear infinite; }
+.reactor-ring--rev { animation-direction: reverse; animation-duration: 16s; }
+@media (prefers-reduced-motion: reduce) { .reactor-ring { animation: none; } }
+
+/* ── Origin story: the cut-out photo on a comic-cover sunburst ── */
+.origin-burst {
+  background: repeating-conic-gradient(from 0deg at 50% 62%, #ec1d24 0deg 7deg, #c4121a 7deg 14deg);
+}
+.origin-cutout {
+  /* A black ink outline around the cut-out, plus a hard comic shadow. */
+  filter:
+    drop-shadow(3px 0 0 #000) drop-shadow(-3px 0 0 #000)
+    drop-shadow(0 3px 0 #000) drop-shadow(0 -3px 0 #000)
+    drop-shadow(12px 8px 0 rgb(0 0 0 / 0.3));
+  transform-origin: bottom center;
+  transition: transform 0.4s var(--ease-snap);
+}
+/* Tailwind 4 centres it with the `translate` property, so only scale here. */
+.group:hover .origin-cutout { transform: scale(1.035); }

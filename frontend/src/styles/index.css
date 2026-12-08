@@ -1,0 +1,179 @@
+/*
+ * styles/index.css
+ *
+ * Design tokens and base styles. Tailwind utilities are generated from the
+ * tokens in @theme, so classes like bg-red, text-paper and font-display all
+ * come from here.
+ *
+ * Palette: Marvel colours only. The default Tailwind colours are switched off
+ * (--color-*: initial) so nothing off-palette can sneak in.
+ */
+
+@import "tailwindcss";
+@import "./comic.css";
+@import "./effects.css";
+
+@theme {
+  --color-*: initial;
+
+  /* Core */
+  --color-ink: #000000;      /* cinema black, comic ink */
+  --color-paper: #ffffff;    /* comic page white */
+  --color-red: #ec1d24;      /* Marvel red */
+  --color-red-deep: #a10c12; /* pressed states, shadows on red */
+  --color-red-text: #ff4a50; /* red that stays readable as small text on black */
+  --color-caption: #ffd23f;  /* comic caption-box yellow */
+  --color-arc: #5ad8ff;      /* arc-reactor blue, used only in the Lab */
+  --color-hulk: #5fb93b;     /* for one easter egg */
+
+  /* Typefaces */
+  --font-display: "Anton", "Impact", "Arial Narrow Bold", sans-serif;
+  --font-sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --font-sfx: "Bangers", "Impact", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.1, 1);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--color-paper);
+    background: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+
+  ::selection { background: var(--color-red); color: var(--color-paper); }
+
+  /*
+   * The cursor is Thor's hammer: a plain cursor image, drawn by the operating
+   * system, so it never lags behind the mouse. Things you can click get the
+   * hammer with lightning. Touch screens never see it.
+   */
+  @media (pointer: fine) {
+    html {
+      cursor: url("/cursors/mjolnir.png") 6 6, auto;
+      cursor: image-set(url("/cursors/mjolnir.png") 1x, url("/cursors/mjolnir@2x.png") 2x) 6 6, auto;
+    }
+    a[href], button:not(:disabled), [role="button"], label[for], select, summary, .cursor-strike {
+      cursor: url("/cursors/mjolnir-strike.png") 6 6, pointer;
+      cursor: image-set(url("/cursors/mjolnir-strike.png") 1x, url("/cursors/mjolnir-strike@2x.png") 2x) 6 6, pointer;
+    }
+    input:not([type="checkbox"], [type="radio"], [type="submit"]), textarea, [contenteditable="true"] { cursor: text; }
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-caption);
+    outline-offset: 3px;
+  }
+
+  /* Anchored sections clear the fixed navigation bar. */
+  section[id] { scroll-margin-top: 4rem; }
+}
+
+/* ── Building blocks used across sections ─────────────────────────── */
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  /* overflow-x: clip keeps slide-in reveals from widening the page on phones. */
+  .section { padding-block: clamp(5rem, 11vw, 9rem); position: relative; overflow-x: clip; }
+
+  /* Big condensed titles. Anton is uppercase-only in spirit. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.94;
+    letter-spacing: 0.005em;
+  }
+
+  .section-title { font-size: clamp(3.25rem, 9vw, 7.25rem); }
+
+  .lead { font-size: clamp(1.125rem, 1.6vw, 1.3rem); line-height: 1.5; }
+
+  /* Condensed small text, used instead of tracked capitals. */
+  .narrow { font-stretch: 80%; }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 200;
+    background: var(--color-caption);
+    color: var(--color-ink);
+    font-weight: 700;
+    padding: 0.6rem 1rem;
+  }
+  .skip-link:focus { top: 1rem; }
+
+  /* ── Buttons: comic-style, they pop out on hover and press in ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    padding: 0.7rem 1.35rem;
+    border: 2.5px solid currentColor;
+    font-weight: 700;
+    font-size: 0.98rem;
+    line-height: 1;
+    white-space: nowrap;
+    transition: transform 0.15s var(--ease-snap), box-shadow 0.15s var(--ease-snap), background-color 0.2s;
+  }
+  .btn:hover { transform: translate(-3px, -3px); box-shadow: 3px 3px 0 var(--btn-shadow, currentColor); }
+  .btn:active { transform: translate(0, 0); box-shadow: none; }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-sm { min-height: 2.5rem; padding: 0.5rem 1rem; font-size: 0.9rem; }
+
+  .btn-red { background: var(--color-red); color: var(--color-paper); border-color: var(--color-red); --btn-shadow: var(--color-paper); }
+  .btn-red:hover { background: var(--color-red-deep); border-color: var(--color-red-deep); }
+  .btn-ghost { color: var(--color-paper); background: transparent; }
+  .btn-ink { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); --btn-shadow: var(--color-red); }
+  .btn-paper { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-ink); --btn-shadow: var(--color-ink); }
+  .btn-outline-ink { background: transparent; color: var(--color-ink); border-color: var(--color-ink); --btn-shadow: var(--color-ink); }
+
+  .text-link {
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+  }
+  .text-link:hover { text-decoration-color: var(--color-red); }
+
+  /* ── The red-box wordmark ── */
+  .wordmark {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    background: var(--color-red);
+    color: var(--color-paper);
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 0.86;
+    letter-spacing: -0.01em;
+    padding: 0.12em 0.17em 0.06em;
+    white-space: nowrap;
+  }
+  .wordmark--sm { font-size: 1.3rem; }
+  .wordmark--hero { font-size: clamp(3rem, 14.5vw, 10.5rem); }
+  .wordmark--intro { font-size: clamp(3.5rem, 15vw, 13rem); }
+}

@@ -1,0 +1,155 @@
+/*
+ * styles/comic.css
+ *
+ * The comic-book vocabulary: white pages, inked panels, halftone dots,
+ * caption boxes, speech bubbles, sound effects and rubber stamps.
+ */
+
+@layer components {
+  /* A white comic page section */
+  .page-paper {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    color-scheme: light;
+  }
+
+  /* ── Panels ── */
+  .panel {
+    position: relative;
+    border: 3px solid var(--color-ink);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    overflow: hidden;
+  }
+  .panel--red { background: var(--color-red); color: var(--color-paper); }
+  .panel--ink { background: var(--color-ink); color: var(--color-paper); }
+  .panel--yellow { background: var(--color-caption); color: var(--color-ink); }
+
+  /* Halftone (Ben-Day) dots. Set --dot to change the colour. */
+  .dots {
+    background-image: radial-gradient(circle, var(--dot, rgb(0 0 0 / 0.16)) 28%, transparent 31%);
+    background-size: var(--dot-size, 10px) var(--dot-size, 10px);
+  }
+
+  /* A halftone corner that fades out, for decorating panels */
+  .dots-corner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, var(--dot, rgb(0 0 0 / 0.2)) 28%, transparent 31%);
+    background-size: 9px 9px;
+    mask-image: radial-gradient(circle at 100% 0%, #000 0%, transparent 55%);
+  }
+
+  /* ── Caption box: the yellow narrator box ── */
+  .caption {
+    display: inline-block;
+    background: var(--color-caption);
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink);
+    padding: 0.35em 0.7em;
+    font-weight: 700;
+    font-stretch: 85%;
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+
+  /* ── Speech bubble. The tail is an SVG drawn by <Bubble>. ── */
+  .bubble {
+    position: relative;
+    display: inline-block;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: 2.5px solid var(--color-ink);
+    border-radius: 1.6em;
+    padding: 0.75em 1.2em;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .bubble-tail {
+    position: absolute;
+    top: calc(100% - 3px);
+    width: 30px;
+    height: 24px;
+    overflow: visible;
+  }
+
+  /* ── Sound effect lettering ── */
+  .sfx {
+    font-family: var(--font-sfx);
+    font-weight: 400;
+    color: var(--color-caption);
+    -webkit-text-stroke: 2px var(--color-ink);
+    paint-order: stroke fill;
+    text-shadow: 4px 4px 0 var(--color-ink);
+    letter-spacing: 0.03em;
+    line-height: 1;
+    font-size: clamp(2.1rem, 4vw, 3.25rem);
+    display: inline-block;
+  }
+
+  /* ── Rubber stamp for project status ── */
+  .stamp {
+    display: inline-block;
+    border: 3px solid currentColor;
+    padding: 0.2em 0.5em 0.1em;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    rotate: -7deg;
+  }
+
+  /* ── Small bordered tag, for tech lists ── */
+  .tag {
+    display: inline-block;
+    border: 1.5px solid currentColor;
+    padding: 0.2em 0.55em;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  /* ── Grid for the Origin story page ── */
+  .origin-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) {
+    .origin-grid { grid-template-columns: 1fr 1fr; }
+    .origin-photo { grid-column: 1; grid-row: 1 / span 2; }
+    .origin-file { grid-column: 2; grid-row: 1; }
+    .origin-powers { grid-column: 2; grid-row: 2; }
+    .origin-weakness { grid-column: 1; grid-row: 3; }
+    .origin-stats { grid-column: 2; grid-row: 3; }
+    .origin-mission { grid-column: 1 / -1; grid-row: 4; }
+  }
+  @media (min-width: 1024px) {
+    .origin-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .origin-photo { grid-column: 1 / span 5; grid-row: 1 / span 2; }
+    .origin-file { grid-column: 6 / span 7; grid-row: 1; }
+    .origin-powers { grid-column: 6 / span 4; grid-row: 2; }
+    .origin-weakness { grid-column: 10 / span 3; grid-row: 2; }
+    .origin-stats { grid-column: 1 / span 5; grid-row: 3; }
+    .origin-mission { grid-column: 6 / span 7; grid-row: 3; }
+  }
+
+  /* ── Grid for the Mission files ── */
+  .missions-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) {
+    .missions-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1024px) {
+    .missions-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .missions-grid > :nth-child(1) { grid-column: span 7; }
+    .missions-grid > :nth-child(2) { grid-column: span 5; }
+    .missions-grid > :nth-child(n + 3) { grid-column: span 4; }
+  }
+}

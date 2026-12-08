@@ -1,211 +1,165 @@
 <div align="center">
 
-<img src="frontend/public/assets/prf-pic.png" alt="Tamagno Roy" width="120" style="border-radius: 50%;" />
+# Tamagno Roy, the portfolio
 
-# Tamagno Roy — Portfolio
+A personal site told like a Marvel movie: an opening title sequence, an origin story,
+six Infinity Stones, mission files, heroes flying past, and a post-credits scene.
 
-**Computer Science Engineer · IIT Ropar Research Intern · Builder**
+**[Live site](https://myportfolio-mauve-tau-42.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/tamo2005/) · [GitHub](https://github.com/tamo2005)
 
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/)
-[![License](https://img.shields.io/badge/License-MIT-E8673A?style=flat-square)](LICENSE)
-
-[**Live Site →**](https://tamagno-portfolio.vercel.app) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/tamagno-roy-2ab072290/) &nbsp;·&nbsp; [GitHub](https://github.com/tamo2005)
+![Preview](frontend/public/og-image.png)
 
 </div>
 
----
+## What's on the page
 
-## About
+| Scene | Section | What happens |
+|---|---|---|
+| Opening titles | Intro | About seven seconds: a film reel of words and photos flickers past and speeds up, the camera pulls back, the name appears with certificates playing inside the letters, then it lights up and flies into the page heading. Plays once per visit; "Skip intro", Enter, Space or Escape skips it. |
+| Hero | `#top` | Name, one-line pitch, résumé, and a "Book a call" link. Iron Man flies past once the page is ready. |
+| The briefing | `#brief` | The 30-second version for recruiters: role wanted, current job, education, stack, DSA language, AI tools, location. The redaction bars wipe away as it scrolls in. |
+| Origin story | `#about` | A comic page: cut-out photo on a sunburst, hero file (school, board results, college, CGPA), powers, weakness, a joke power grid, current mission. |
+| Infinity Stones | `#skills` | Skills sorted into six stones. Collect all six and a Snap button appears. The snap charges the gems, shakes the screen, drains the colour and dusts half the skills, then Iron Man snaps them back. |
+| My J.A.R.V.I.S. | `#ai` | How AI fits into the work: a typed console exchange, and cards on Claude Code, AI inside products, automation, and the rule for reviewing AI output. |
+| Mission files | `#projects` | Personal projects that tilt with the mouse; "Read the brief" opens the full write-up. Below them, field missions: internship work described without client names or links. Spider-Man hangs in the corner; poke him. |
+| The phases | `#experience` | Timeline from school to now, filled in as you scroll. Cap's shield ricochets through on the first visit. |
+| The receipts | `#awards` | Awards, plus all 13 certificates with filters and a full-size viewer. Thor flies through. |
+| The lab | `#github` | Latest public repos, pulled live from the GitHub API. Spider-Man swings by. |
+| Avengers, assemble | `#contact` | Contact links and a message form. |
+| Post-credits | after the footer | Worth the scroll. |
 
-My personal engineering portfolio — a static single-page application built with **React + Vite** and styled with **Tailwind CSS**. No database, no server — just fast, static, deploy-anywhere front-end code.
+Across the whole page:
 
-The portfolio showcases:
+- **Cursor:** Mjölnir. It's a plain CSS cursor image, so the operating system draws it and it never lags behind the mouse. It strikes with lightning over anything clickable.
+- **Clicks:** each click on a desktop throws a small lightning bolt.
+- **Navigation:** menu links open a sling-ring portal where you clicked and step through it to the section.
 
-- **IIT Ropar Research Internship** (NPTEL Summer Research, under Prof. Sudarshan Iyengar)
-- **Projects** — Yaksha (FAQ Chat Engine), AI Website Generator (10-module pipeline), email marketing platform
-- **NPTEL Elite certifications** — 5 courses from IIT Madras, Kanpur, and Kharagpur
-- **GitHub activity** — live stats pulled from the GitHub public API
-- **Learning journal** — ongoing notes on Linear Algebra, NLP, AI systems
-- **Contact form** — wired to EmailJS (no backend required)
+<details>
+<summary>Easter eggs (spoilers)</summary>
 
----
+- Type any of these anywhere on the page: `hulk`, `thor`, `stark`, `spidey`, `cap`, `groot`, `loki`, `strange`, `jarvis`, `thanos`.
+- Switch to another tab and look at the tab title.
+- Use the back-to-top button for the first time.
+- Open the browser console.
+- Visit a page that doesn't exist.
 
-## Tech Stack
+</details>
 
-| Layer | Technology |
+## Tech stack
+
+| Area | Choice |
 |---|---|
-| Framework | React 18 + Vite 7 |
-| Styling | Tailwind CSS v4 + CSS custom properties |
-| Icons | Lucide React |
-| Animations | CSS keyframes (`float`, `marquee`, `typewriter`) |
-| Email | EmailJS (client-side, no server) |
-| GitHub Data | GitHub REST API v3 (public, no token) |
-| Deployment | Vercel |
+| Framework | React 19, built with Vite 8 |
+| Styling | Tailwind CSS 4, with the colour palette locked to the site's own tokens |
+| Animation | Motion (`motion/react`), plus a little canvas for the snap. Hero drawings are hand-made inline SVG. |
+| Scrolling | Lenis smooth scroll, off for people who prefer reduced motion |
+| Fonts | Anton (titles), Archivo (body), Bangers (comic sound effects), self-hosted via Fontsource |
+| Contact form | EmailJS, with an email-app fallback |
+| Hosting | Vercel, with Speed Insights |
 
----
+No backend. Everything is static apart from the GitHub API call and the form.
 
-## Project Structure
-
-```
-myportfolio/
-├── frontend/                    # The entire app — this is what gets deployed
-│   ├── public/
-│   │   └── assets/
-│   │       ├── prf-pic.png      # Profile photo
-│   │       └── Tamagno_Roy.pdf  # Resume (downloadable)
-│   └── src/
-│       ├── components/          # One file per section
-│       │   ├── Header.jsx
-│       │   ├── HeroSection.jsx
-│       │   ├── MarqueeTicker.jsx
-│       │   ├── AboutSection.jsx
-│       │   ├── SkillsSection.jsx
-│       │   ├── ProjectsSection.jsx
-│       │   ├── ExperienceSection.jsx
-│       │   ├── GitHubSection.jsx
-│       │   ├── BlogSection.jsx
-│       │   ├── ContactSection.jsx
-│       │   ├── Footer.jsx
-│       │   └── Layout.jsx
-│       ├── data/                # Static content — edit here to update portfolio
-│       │   ├── projects.js
-│       │   ├── skills.js
-│       │   ├── experience.js
-│       │   ├── certificates.js
-│       │   └── blog.js
-│       ├── utils/
-│       │   └── constants.js     # RESUME_PATH, social links, calendar link
-│       ├── App.jsx
-│       ├── main.jsx
-│       └── index.css            # Design tokens + utilities
-├── .gitignore
-└── README.md
-```
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js ≥ 18
-- npm ≥ 9
-
-### Installation
+## Run it locally
 
 ```bash
-# Clone the repo
-git clone https://github.com/tamo2005/myportfolio.git
-cd myportfolio/frontend
-
-# Install dependencies
+cd frontend
 npm install
-
-# Start dev server
-npm run dev
+npm run dev       # http://localhost:5173
+npm run build     # production build in frontend/dist
+npm run preview   # serve the production build
+npm run lint
 ```
 
-Open `http://localhost:5173`.
+To watch the intro again, clear session storage or press "Replay the intro" at the very bottom of the page.
 
-### Build for production
+## Project structure
 
-```bash
-npm run build
-# Output in frontend/dist/
+```
+frontend/
+├── index.html              Page shell: title, meta tags, share image
+├── public/
+│   ├── 404.html            "I am Groot." page
+│   ├── favicon.svg
+│   ├── og-image.png        Link preview image (1200×630)
+│   ├── cursors/            Mjölnir cursor, normal and striking (SVG source + 1x/2x PNG)
+│   ├── img/                Photo, cut-out photo and certificate images (WebP)
+│   └── assets/             Résumé and certificate PDFs
+└── src/
+    ├── main.jsx            Entry: fonts, global CSS, console greeting
+    ├── App.jsx             Intro gate and the order of the scenes
+    ├── config/site.js      Name, email, links, résumé path, section ids
+    ├── content/            All the words on the site (edit these, not the components)
+    ├── sections/           One file per scene, in page order
+    ├── components/
+    │   ├── intro/          The opening title sequence
+    │   ├── heroes/         Hero SVG art, fly-bys and portals, click lightning, Spider-Man cameo
+    │   ├── layout/         Navbar, footer, scroll bar, back-to-top, easter eggs
+    │   └── ui/             Shared pieces: comic bubbles, gems, modal, toasts, icons
+    ├── hooks/              GitHub data, active section, secret words, media queries
+    ├── lib/                Smooth scroll, contact form, snap effect, cameo events, formatting
+    ├── context/            Toast context
+    └── styles/
+        ├── index.css       Design tokens, base styles, buttons, type
+        ├── comic.css       Panels, halftone dots, bubbles, captions, stamps
+        └── effects.css     Grain, shine, ticker, stones, snap, intro reel, fly-bys, portal, cursor lightning
 ```
 
----
+## Editing content
 
-## EmailJS Setup (Contact Form)
+All text lives in `frontend/src/content/` and `frontend/src/config/site.js`. The components only lay it out.
 
-The contact form sends emails directly from the browser via [EmailJS](https://www.emailjs.com/) — no backend needed.
-
-1. Sign up at [emailjs.com](https://www.emailjs.com/) (free tier: 200 emails/month)
-2. **Email Services** → Connect your Gmail
-3. **Email Templates** → Create a template using these variables:
-   ```
-   {{from_name}}   — sender's name
-   {{from_email}}  — sender's email
-   {{message}}     — the message body
-   {{to_name}}     — your name (pre-filled as "Tamagno")
-   ```
-4. **Account → API Keys** → Copy your Public Key
-5. Create `frontend/.env`:
-   ```env
-   VITE_EMAILJS_SERVICE_ID=service_xxxxxxx
-   VITE_EMAILJS_TEMPLATE_ID=template_xxxxxxx
-   VITE_EMAILJS_PUBLIC_KEY=xxxxxxxxxxxxxxx
-   ```
-6. Restart the dev server — the form will send real emails.
-
-> Without credentials the form still works in demo mode (simulates a 1.2s send delay).
-
----
-
-## Updating Your Content
-
-All portfolio content lives in `frontend/src/data/`. No component logic to touch.
-
-| File | What to edit |
+| To change | Edit |
 |---|---|
-| `projects.js` | Add / update projects |
-| `skills.js` | Add / remove skills and categories |
-| `experience.js` | Work experience timeline |
-| `certificates.js` | NPTEL and other certifications |
-| `blog.js` | Learning journal entries |
-| `utils/constants.js` | Resume path, calendar link, social URLs |
+| Email, LinkedIn, GitHub, résumé file, booking link | `config/site.js` |
+| Hero lines, recruiter briefing, origin story, ticker, intro reel frames | `content/profile.js` |
+| Skills and stone jokes | `content/stones.js` |
+| The AI section | `content/ai.js` |
+| Projects, and internship work (`fieldMissions`) | `content/projects.js` |
+| Experience timeline | `content/phases.js` |
+| Awards and certificates | `content/receipts.js` |
+| Secret words, snap lines, Spider-Man's lines and the post-credits scene | `content/jokes.js` |
 
-**To update your resume:** Replace `frontend/public/assets/Tamagno_Roy.pdf` with the new file (keep the same filename), or update `RESUME_PATH` in `constants.js`.
+**Adding a certificate:** put `<id>.webp` and `<id>-thumb.webp` in `public/img/certs/`, put the PDF in `public/assets/`, then add an entry to `certificates` in `content/receipts.js`.
 
----
+**Replacing the photo:** `public/img/tamagno.webp` is the full photo (used in the intro reel) and `public/img/tamagno-cutout.webp` is the same photo with a transparent background (used in the origin story). Keep both portrait-shaped.
 
-## Deployment (Vercel)
+**Replacing the résumé:** overwrite `public/assets/Tamagno_Roy.pdf`, or point `resumeUrl` in `config/site.js` at the new file.
 
-The simplest way to deploy:
+## Contact form
 
-1. Push to GitHub
-2. Import the repo at [vercel.com/new](https://vercel.com/new)
-3. Set **Root Directory** → `frontend`
-4. Add environment variables (`VITE_EMAILJS_*`) in Vercel's project settings
-5. Deploy — done.
+The form sends through [EmailJS](https://www.emailjs.com/) when keys are set. Without keys it opens the visitor's email app with the message filled in, so it never pretends to send.
 
-Vercel will automatically redeploy on every push to `main`.
+1. Copy `frontend/.env.example` to `frontend/.env` and fill in the three keys.
+2. In your EmailJS template, use `{{from_name}}`, `{{from_email}}`, `{{reply_to}}`, `{{message}}` and `{{to_name}}`.
+3. On Vercel, add the same three variables under **Project Settings → Environment Variables**, then redeploy.
 
----
+## Design tokens
 
-## Design System
+Only these colours exist in the Tailwind theme, so off-palette classes like `bg-blue-500` don't build.
 
-The design uses a set of CSS custom properties defined in `index.css`:
+| Token | Hex | Used for |
+|---|---|---|
+| `ink` | `#000000` | Background, text on white |
+| `paper` | `#FFFFFF` | Comic pages, text on black |
+| `red` | `#EC1D24` | Primary red |
+| `red-deep` | `#A10C12` | Small red text on white |
+| `red-text` | `#FF4A50` | Red text on black |
+| `caption` | `#FFD23F` | Caption boxes, focus ring |
+| `arc` | `#5AD8FF` | Tech HUD screens: the GitHub lab and My J.A.R.V.I.S. |
+| `hulk` | `#5FB93B` | Hulk mode only |
 
-```css
-:root {
-  --bg:       #09090B;   /* zinc-950 — page background */
-  --bg-1:     #111113;   /* elevated surface */
-  --bg-2:     #1C1C1F;   /* overlay / card bg */
-  --accent:   #E8673A;   /* terracotta — primary brand */
-  --accent-2: #D4521E;   /* darker variant */
-  --txt:      #FAFAFA;   /* primary text */
-  --txt-2:    #A1A1AA;   /* secondary text */
-  --txt-3:    #52525B;   /* muted text */
-  --border:   rgba(255,255,255,0.07);   /* default border */
-  --border-a: rgba(232,103,58,0.20);   /* accent border */
-}
-```
+Stone colours (Space, Mind, Reality, Power, Time, Soul) are set per stone in `content/stones.js`.
 
-Key utility classes: `.card`, `.btn-primary`, `.btn-outline`, `.field`, `.tag`, `.section-container`, `.section-heading`, `.section-label`.
+## Accessibility and motion
 
----
+- With "reduce motion" turned on, the intro, smooth scrolling, fly-bys, portals, click lightning and looping animations are switched off.
+- Skip link, visible yellow focus ring, labelled form fields, and dialogs that trap focus and close with Escape.
+- Every decorative effect is hidden from screen readers. The ticker has a plain-text version.
 
-## License
+## Deploying
 
-MIT — feel free to fork and adapt for your own portfolio.
+The site deploys on Vercel with **Root Directory** set to `frontend`. `frontend/vercel.json` holds the build settings and the cache headers.
 
----
+## Disclaimer
 
-<div align="center">
-  Built by <strong>Tamagno Roy</strong> &nbsp;·&nbsp;
-  <a href="mailto:tamagnoroy.roy2005@gmail.com">tamagnoroy.roy2005@gmail.com</a>
-</div>
+This is a fan-made personal portfolio. It is not affiliated with or endorsed by Marvel or Disney. All Marvel names and references belong to their owners. No studio logos, artwork or music are used; the hero drawings and every other graphic on the site are original.

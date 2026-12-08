@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e4e8ee"/>
+      <stop offset="0.55" stop-color="#a3abb7"/>
+      <stop offset="1" stop-color="#6c7482"/>
+    </linearGradient>
+    <linearGradient id="leather" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4a2a17"/>
+      <stop offset="0.5" stop-color="#7a4a2a"/>
+      <stop offset="1" stop-color="#4a2a17"/>
+    </linearGradient>
+    <!-- white halo so the hammer stays visible on black pages -->
+    <filter id="halo" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="grown"/>
+      <feFlood flood-color="#fff" flood-opacity="0.92"/>
+      <feComposite in2="grown" operator="in" result="outline"/>
+      <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#halo)">
+  <g transform="rotate(-45 32 32)">
+    <!-- strap loop -->
+    <ellipse cx="32" cy="61" rx="3.2" ry="2.6" fill="none" stroke="#111" stroke-width="3.4"/>
+    <ellipse cx="32" cy="61" rx="3.2" ry="2.6" fill="none" stroke="#7a4a2a" stroke-width="1.6"/>
+    <!-- handle -->
+    <rect x="28.5" y="25" width="7" height="31" rx="1.5" fill="url(#leather)" stroke="#111" stroke-width="2"/>
+    <path d="M28.6 31 L35.4 28 M28.6 36 L35.4 33 M28.6 41 L35.4 38 M28.6 46 L35.4 43 M28.6 51 L35.4 48" stroke="#2b170c" stroke-width="1.3"/>
+    <!-- pommel -->
+    <rect x="27.5" y="54.5" width="9" height="4" rx="1" fill="#9aa2ae" stroke="#111" stroke-width="1.8"/>
+    <!-- head -->
+    <path d="M17 6 H47 L50 9 V23 L47 26 H17 L14 23 V9 Z" fill="url(#steel)" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M14.8 9.5 H19.5 V22.5 H14.8 M49.2 9.5 H44.5 V22.5 H49.2" fill="#5b6370" stroke="#111" stroke-width="1.2"/>
+    <path d="M32 10.5 L37 16 L32 21.5 L27 16 Z" fill="none" stroke="#3b414b" stroke-width="1.5"/>
+    <path d="M20.5 8.5 H43.5" stroke="#fff" stroke-opacity="0.7" stroke-width="1.2"/>
+  </g>
+
+  <!-- lightning around the head when hovering something clickable -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 3 L36 9 L32 10 L40 17" stroke="#0b3a66" stroke-width="4"/>
+    <path d="M31 3 L36 9 L32 10 L40 17" stroke="#8fe3ff" stroke-width="2"/>
+    <path d="M3 29 L10 33 L9 28 L17 39" stroke="#0b3a66" stroke-width="4"/>
+    <path d="M3 29 L10 33 L9 28 L17 39" stroke="#fff27a" stroke-width="2"/>
+  </g>
+  </g>
+</svg>
