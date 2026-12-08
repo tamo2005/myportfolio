@@ -457,3 +457,47 @@
   transform-origin: 50% 30%;
 }
 .hero-portrait:hover img { transform: scale(1.06) rotate(-2deg); }
+
+/* ── Theme music button (bottom-left) ── */
+.music-toggle {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  border: 3px solid var(--color-paper);
+  box-shadow: 0 0 0 3px var(--color-red), 0 8px 20px rgb(0 0 0 / 0.35);
+  transition: transform 0.25s var(--ease-snap);
+}
+.music-toggle:hover { transform: scale(1.08) rotate(-6deg); }
+.music-bars { display: flex; align-items: flex-end; gap: 3px; height: 1.15rem; }
+.music-bars i {
+  display: block;
+  width: 3.5px;
+  height: 30%;
+  background: var(--color-paper);
+  transform-origin: bottom;
+}
+.music-toggle.is-playing .music-bars i { background: var(--color-red-text); animation: music-eq 0.9s ease-in-out infinite alternate; }
+.music-toggle.is-playing .music-bars i:nth-child(1) { animation-duration: 0.7s; }
+.music-toggle.is-playing .music-bars i:nth-child(2) { animation-duration: 1.05s; animation-delay: -0.3s; }
+.music-toggle.is-playing .music-bars i:nth-child(3) { animation-duration: 0.8s; animation-delay: -0.5s; }
+.music-toggle.is-playing .music-bars i:nth-child(4) { animation-duration: 1.2s; animation-delay: -0.2s; }
+@keyframes music-eq {
+  from { height: 25%; }
+  to { height: 100%; }
+}
+.music-slash {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 62%;
+  height: 3px;
+  background: var(--color-red);
+  rotate: -45deg;
+  box-shadow: 0 0 0 1.5px var(--color-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-toggle.is-playing .music-bars i { animation: none; height: 70%; }
+}

@@ -11,12 +11,19 @@ const popIn = {
   show: { scale: 1, opacity: 1, transition: { type: 'spring', stiffness: 380, damping: 18, delay: 0.35 } },
 };
 
+// Where the tail sits: under the bubble on the left or right, or on top pointing up.
+const tails = {
+  left: { left: '18%' },
+  right: { right: '18%', transform: 'scaleX(-1)' },
+  up: { left: '55%', top: 'auto', bottom: 'calc(100% - 3px)', transform: 'scaleY(-1)' },
+};
+
 /**
- * A speech bubble. `tail` sets where the tail sits along the bottom edge
- * ('left' or 'right').
+ * A speech bubble. `tail` is 'left' or 'right' (under the bubble) or 'up'
+ * (on top, for a bubble placed below the speaker).
  */
 export function Bubble({ children, tail = 'left', className = '', animate = true }) {
-  const side = tail === 'right' ? { right: '18%', transform: 'scaleX(-1)' } : { left: '18%' };
+  const side = tails[tail] ?? tails.left;
   return (
     <motion.p className={`bubble ${className}`} variants={animate ? popIn : undefined}>
       {children}

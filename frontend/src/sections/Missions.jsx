@@ -57,8 +57,9 @@ function MissionPanel({ project, large, onOpen, index }) {
       <Caption className="self-start border-l-0 border-t-0">{project.tagline}</Caption>
 
       <div className={`flex flex-1 flex-col ${large ? 'p-6 md:p-9' : 'p-6'}`}>
-        <div className="flex items-start justify-between gap-4">
-          <h3 className={`display ${large ? 'text-[clamp(2.75rem,5vw,4.5rem)] leading-[0.95]' : 'text-[2.25rem] leading-[0.98]'}`}>{project.title}</h3>
+        {/* Wraps, so on a narrow phone the stamp drops under a long title instead of off the card. */}
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+          <h3 className={`display min-w-0 ${large ? 'text-[clamp(2.75rem,5vw,4.5rem)] leading-[0.95]' : 'text-[2.25rem] leading-[0.98]'}`}>{project.title}</h3>
           <div className="mt-2 shrink-0">
             <Stamp status={project.status} onDark={onDark} />
           </div>

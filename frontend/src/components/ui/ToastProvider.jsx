@@ -29,7 +29,7 @@ export default function ToastProvider({ children }) {
       <div
         role="status"
         aria-live="polite"
-        className="pointer-events-none fixed bottom-5 left-4 z-[120] flex max-w-[min(26rem,calc(100vw-6rem))] flex-col items-start gap-4"
+        className="pointer-events-none fixed bottom-20 left-4 z-[120] flex max-w-[min(26rem,calc(100vw-6rem))] flex-col items-start gap-4"
       >
         <AnimatePresence>
           {toasts.map((t) => (

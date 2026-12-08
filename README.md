@@ -33,6 +33,7 @@ Across the whole page:
 - **Cursor:** Mjölnir. It's a plain CSS cursor image, so the operating system draws it and it never lags behind the mouse. It strikes with lightning over anything clickable.
 - **Clicks:** each click on a desktop throws a small lightning bolt.
 - **Navigation:** menu links open a sling-ring portal where you clicked and step through it to the section.
+- **Theme music:** an original heroic score (brass, strings, timpani), synthesised live in the browser with the Web Audio API, so there's no audio file and nothing licensed. Browsers only allow sound after you interact, so it starts on your first click, tap or key press. The speaker button in the bottom-left corner mutes it, and the choice is remembered. It pauses in background tabs and cuts out for the snap.
 
 <details>
 <summary>Easter eggs (spoilers)</summary>
@@ -93,10 +94,10 @@ frontend/
     ├── components/
     │   ├── intro/          The opening title sequence
     │   ├── heroes/         Hero SVG art, fly-bys and portals, click lightning, Spider-Man cameo
-    │   ├── layout/         Navbar, footer, scroll bar, back-to-top, easter eggs
+    │   ├── layout/         Navbar, footer, scroll bar, back-to-top, music button, easter eggs
     │   └── ui/             Shared pieces: comic bubbles, gems, modal, toasts, icons
     ├── hooks/              GitHub data, active section, secret words, media queries
-    ├── lib/                Smooth scroll, contact form, snap effect, cameo events, formatting
+    ├── lib/                Smooth scroll, contact form, snap effect, cameo events, theme music, formatting
     ├── context/            Toast context
     └── styles/
         ├── index.css       Design tokens, base styles, buttons, type
@@ -155,6 +156,7 @@ Stone colours (Space, Mind, Reality, Power, Time, Soul) are set per stone in `co
 - With "reduce motion" turned on, the intro, smooth scrolling, fly-bys, portals, click lightning and looping animations are switched off.
 - Skip link, visible yellow focus ring, labelled form fields, and dialogs that trap focus and close with Escape.
 - Every decorative effect is hidden from screen readers. The ticker has a plain-text version.
+- Music never plays before the visitor interacts, can be muted at any time from a labelled button, and stays muted on later visits once muted.
 
 ## Deploying
 

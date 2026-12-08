@@ -3,7 +3,8 @@
  *
  * Puts the page together, in order: the intro title sequence (once per tab),
  * the navigation, every section, the footer and the post-credits scene, plus
- * the layers that sit on top of everything (flying heroes, click lightning).
+ * the layers that sit on top of everything (flying heroes, click lightning,
+ * the theme-music button).
  * Section content lives in src/content; section layout lives in src/sections.
  */
 import { useCallback, useEffect, useState } from 'react';
@@ -14,6 +15,7 @@ import IntroSequence from './components/intro/IntroSequence.jsx';
 import Navbar from './components/layout/Navbar.jsx';
 import ScrollProgress from './components/layout/ScrollProgress.jsx';
 import BackToTop from './components/layout/BackToTop.jsx';
+import MusicToggle from './components/layout/MusicToggle.jsx';
 import EasterEggs from './components/layout/EasterEggs.jsx';
 import Footer from './components/layout/Footer.jsx';
 import Cameos from './components/heroes/Cameos.jsx';
@@ -104,6 +106,7 @@ export default function App() {
         <PostCredits onReplayIntro={replayIntro} />
 
         <BackToTop />
+        <MusicToggle />
         <EasterEggs />
         {/* Flying heroes, comic sound effects, portals and the hammer's lightning */}
         <Cameos ready={introDone} />

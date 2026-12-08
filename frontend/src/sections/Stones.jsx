@@ -19,6 +19,7 @@ import { stones } from '../content/stones.js';
 import { snapLines } from '../content/jokes.js';
 import { SNAP_EVENT } from '../components/layout/EasterEggs.jsx';
 import { comicSfx, summonCameo } from '../lib/cameos.js';
+import { duckMusic } from '../lib/themeMusic.js';
 
 const allChips = stones.flatMap((stone) => stone.skills.map((skill) => `${stone.id}:${skill}`));
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -141,6 +142,7 @@ export default function Stones() {
 
     // 2. Snap: sound effect, shake, flash, and the colour drains away.
     setPhase('snapping');
+    duckMusic(true); // the score cuts out with the snap
     comicSfx('Snap!', { size: 'xl', rotate: -6 });
     shakeScreen();
     setFlash('white');
@@ -161,6 +163,7 @@ export default function Stones() {
 
     // 4. Tony snaps back. Everything returns, and he flies off.
     setPhase('restoring');
+    duckMusic(false); // and swells back with Tony
     comicSfx('Snap!', { size: 'xl', color: '#f2b705', rotate: 6 });
     setFlash('iron');
     toast(snapLines.restore);

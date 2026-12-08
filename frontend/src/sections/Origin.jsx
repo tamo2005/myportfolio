@@ -35,12 +35,12 @@ function PowerGrid() {
         {stats.map((stat, row) => (
           <div key={stat.label} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
             <dt className="text-[0.95rem] font-semibold">{stat.label}</dt>
-            <dd className="flex gap-1" aria-label={`${stat.value} out of ${max}`}>
+            <dd className="flex gap-0.5 @2xs:gap-1" aria-label={`${stat.value} out of ${max}`}>
               {Array.from({ length: max }, (_, i) => (
                 <motion.span
                   key={i}
                   aria-hidden="true"
-                  className={`block h-5 w-4 border-2 border-ink ${i < stat.value ? 'bg-red' : 'bg-paper'}`}
+                  className={`block h-4 w-3 border-2 border-ink @2xs:h-5 @2xs:w-4 ${i < stat.value ? 'bg-red' : 'bg-paper'}`}
                   variants={{
                     hidden: { scaleY: 0 },
                     show: { scaleY: 1, transition: { delay: 0.6 + row * 0.08 + i * 0.04 } },
@@ -84,17 +84,20 @@ export default function Origin() {
               className="origin-cutout absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2"
             />
             <Caption className="absolute left-0 top-0 border-l-0 border-t-0">{photo.caption}</Caption>
-            <div className="absolute right-3 top-14 max-w-[13rem]">
-              <Bubble tail="left">{photo.bubble}</Bubble>
+            {/* The bubble sits on the shirt, below the chin, and points up at the mouth,
+                so it never covers the face at any screen size. */}
+            <div className="absolute left-3 top-[40%] max-w-[15rem]">
+              <Bubble tail="up">{photo.bubble}</Bubble>
             </div>
           </Panel>
 
           {/* Hero file */}
-          <Panel className="origin-file dots-corner p-6 md:p-8">
+          <Panel className="origin-file dots-corner @container p-6 md:p-8">
             <h3 className="display text-4xl">{file.title}</h3>
             <dl className="mt-5 divide-y-2 divide-dotted divide-ink/30">
               {file.rows.map((row) => (
-                <div key={row.label} className="grid gap-1 py-2.5 sm:grid-cols-[8rem_1fr] sm:gap-4">
+                // Label above the value in a narrow panel, side by side in a wide one.
+                <div key={row.label} className="grid gap-1 py-2.5 @md:grid-cols-[8rem_1fr] @md:gap-4">
                   <dt className="narrow font-bold text-red-deep">{row.label}</dt>
                   <dd className="font-medium">{row.value}</dd>
                 </div>
@@ -123,7 +126,7 @@ export default function Origin() {
           </Panel>
 
           {/* Power grid */}
-          <Panel className="origin-stats p-6 md:p-8">
+          <Panel className="origin-stats @container p-6 md:p-8">
             <PowerGrid />
           </Panel>
 

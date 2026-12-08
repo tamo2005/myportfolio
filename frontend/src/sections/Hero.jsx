@@ -49,7 +49,7 @@ export default function Hero({ ready, entrance }) {
       <motion.div style={{ y, opacity }} className="container-x relative z-10 flex flex-col items-center pb-24 pt-24 text-center">
         {/* Portrait badge. Always rendered so the layout doesn't jump; it pops in once the page is ready. */}
         <motion.div
-          className="hero-portrait relative z-20 -mb-4 sm:-mb-6"
+          className="hero-portrait relative z-20 -mb-1 sm:-mb-3 lg:-mb-4"
           initial={{ scale: 0, rotate: -18, opacity: 0 }}
           animate={ready ? { scale: 1, rotate: 0, opacity: 1 } : { scale: 0, rotate: -18, opacity: 0 }}
           transition={{ type: 'spring', stiffness: 300, damping: 15, delay: ready ? Math.max(0, base - 0.2) : 0 }}

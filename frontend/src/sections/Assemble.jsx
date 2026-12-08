@@ -158,7 +158,7 @@ export default function Assemble() {
         style={{ '--dot': 'rgb(0 0 0 / 0.3)', '--dot-size': '14px' }}
       />
       <div className="container-x relative grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
-        <div>
+        <div className="min-w-0">
           <RevealTitle text="Avengers, assemble." className="display text-[clamp(3.75rem,10vw,8.5rem)]" />
           <p className="mt-6 max-w-[30rem] text-[1.2rem] font-semibold leading-snug">
             Hiring, building something, or want to argue about the best MCU movie? Send me a message. I usually reply within a day.
@@ -171,12 +171,15 @@ export default function Assemble() {
                   href={link.href}
                   {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}
                   {...(link.download ? { download: link.download } : {})}
-                  className="group inline-flex items-center gap-3 text-[1.15rem] font-bold"
+                  className="group inline-flex max-w-full items-center gap-3 text-[1.15rem] font-bold"
                 >
-                  <span className="grid h-10 w-10 place-items-center border-[2.5px] border-paper transition-colors group-hover:bg-paper group-hover:text-red">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center border-[2.5px] border-paper transition-colors group-hover:bg-paper group-hover:text-red">
                     <Icon name={link.icon} size={18} />
                   </span>
-                  <span className="underline decoration-2 underline-offset-4 group-hover:decoration-ink">{link.label}</span>
+                  {/* Long labels (the email address) wrap instead of running off a narrow phone. */}
+                  <span className="min-w-0 underline decoration-2 underline-offset-4 [overflow-wrap:anywhere] group-hover:decoration-ink">
+                    {link.label}
+                  </span>
                 </a>
               </li>
             ))}

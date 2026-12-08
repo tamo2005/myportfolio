@@ -9,6 +9,9 @@ import { secretWords } from '../../content/jokes.js';
 import { scrollToId } from '../../lib/smoothScroll.js';
 import { SECRET_EVENT } from './EasterEggs.jsx';
 
+// Padding gives each link a thumb-sized tap area (about 35px tall) without changing the look.
+const linkClass = 'inline-block min-w-12 py-2 font-semibold text-paper/75 transition-colors hover:text-paper';
+
 export default function Footer() {
   const year = new Date().getFullYear();
   const trigger = (word) => window.dispatchEvent(new CustomEvent(SECRET_EVENT, { detail: word }));
@@ -25,7 +28,7 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer">
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
+          <ul className="-my-2 grid grid-cols-2 gap-x-6">
             {sections.map((s) => (
               <li key={s.id}>
                 <a
@@ -34,19 +37,19 @@ export default function Footer() {
                     event.preventDefault();
                     scrollToId(s.id);
                   }}
-                  className="font-semibold text-paper/75 transition-colors hover:text-paper"
+                  className={linkClass}
                 >
                   {s.label}
                 </a>
               </li>
             ))}
             <li>
-              <a href={site.resumeUrl} download={site.resumeFileName} className="font-semibold text-paper/75 hover:text-paper">
+              <a href={site.resumeUrl} download={site.resumeFileName} className={linkClass}>
                 Résumé (PDF)
               </a>
             </li>
             <li>
-              <a href={site.links.linkedin} target="_blank" rel="noreferrer" className="font-semibold text-paper/75 hover:text-paper">
+              <a href={site.links.linkedin} target="_blank" rel="noreferrer" className={linkClass}>
                 LinkedIn
               </a>
             </li>
