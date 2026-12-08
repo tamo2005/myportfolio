@@ -429,3 +429,31 @@
 }
 /* Tailwind 4 centres it with the `translate` property, so only scale here. */
 .group:hover .origin-cutout { transform: scale(1.035); }
+
+/* ── Hero: round portrait badge above the name ── */
+.hero-portrait {
+  width: clamp(7rem, 13vw, 10rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: repeating-conic-gradient(from 0deg at 50% 62%, #ec1d24 0deg 9deg, #c4121a 9deg 18deg);
+  /* white, black and red rings: a quiet nod to a certain shield */
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 8px #000,
+    0 0 0 11px #ec1d24,
+    0 18px 44px rgb(236 29 36 / 0.4);
+}
+.hero-portrait img {
+  /* Crop the cut-out to head and shoulders, face centred. */
+  position: absolute;
+  left: -16%;
+  top: 8%;
+  width: 138%;
+  max-width: none;
+  height: auto;
+  filter: drop-shadow(2px 0 0 #000) drop-shadow(-2px 0 0 #000) drop-shadow(0 -2px 0 #000);
+  transition: transform 0.4s var(--ease-snap);
+  transform-origin: 50% 30%;
+}
+.hero-portrait:hover img { transform: scale(1.06) rotate(-2deg); }

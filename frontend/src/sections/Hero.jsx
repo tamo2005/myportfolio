@@ -1,16 +1,16 @@
 /**
  * sections/Hero.jsx
  *
- * The title card. The red-box wordmark is the page's <h1>: after the intro it
- * arrives by morphing from the intro logo ('morph'); on a repeat visit it
- * stamps in ('stamp'). Halftone dots follow the cursor, and the whole card
- * drifts up and fades as you scroll away.
+ * The title card. A round portrait badge pops in above the name. The red-box
+ * wordmark is the page's <h1>: after the intro it arrives by morphing from the
+ * intro logo ('morph'); on a repeat visit it stamps in ('stamp'). Halftone dots
+ * follow the cursor, and the whole card drifts up and fades as you scroll away.
  */
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import Wordmark from '../components/ui/Wordmark.jsx';
 import Icon from '../components/ui/Icon.jsx';
-import { hero } from '../content/profile.js';
+import { hero, origin } from '../content/profile.js';
 import { site } from '../config/site.js';
 import { scrollToId } from '../lib/smoothScroll.js';
 
@@ -46,7 +46,17 @@ export default function Hero({ ready, entrance }) {
       <div className="hero-dots" aria-hidden="true" />
       <div className="hero-glow" aria-hidden="true" />
 
-      <motion.div style={{ y, opacity }} className="container-x relative z-10 flex flex-col items-center pb-24 pt-28 text-center">
+      <motion.div style={{ y, opacity }} className="container-x relative z-10 flex flex-col items-center pb-24 pt-24 text-center">
+        {/* Portrait badge. Always rendered so the layout doesn't jump; it pops in once the page is ready. */}
+        <motion.div
+          className="hero-portrait relative z-20 -mb-4 sm:-mb-6"
+          initial={{ scale: 0, rotate: -18, opacity: 0 }}
+          animate={ready ? { scale: 1, rotate: 0, opacity: 1 } : { scale: 0, rotate: -18, opacity: 0 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 15, delay: ready ? Math.max(0, base - 0.2) : 0 }}
+        >
+          <img src={origin.photo.cutout} alt={origin.photo.alt} width="720" height="1026" fetchPriority="high" />
+        </motion.div>
+
         {ready ? (
           <Wordmark
             as="h1"

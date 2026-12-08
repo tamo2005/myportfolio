@@ -7,7 +7,7 @@
 
 export const site = {
   name: 'Tamagno Roy',
-  url: 'https://myportfolio-mauve-tau-42.vercel.app',
+  url: 'https://myportfolio-swrt.vercel.app',
   location: 'Barrackpore, Kolkata, India',
   email: 'tamagnoroy.roy2005@gmail.com',
 

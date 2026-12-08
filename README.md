@@ -5,7 +5,7 @@
 A personal site told like a Marvel movie: an opening title sequence, an origin story,
 six Infinity Stones, mission files, heroes flying past, and a post-credits scene.
 
-**[Live site](https://myportfolio-mauve-tau-42.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/tamo2005/) · [GitHub](https://github.com/tamo2005)
+**[Live site](https://myportfolio-swrt.vercel.app)** · [LinkedIn](https://www.linkedin.com/in/tamo2005/) · [GitHub](https://github.com/tamo2005)
 
 ![Preview](frontend/public/og-image.png)
 
